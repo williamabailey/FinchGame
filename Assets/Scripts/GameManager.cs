@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [Header("Flightpoints")]
     public int flightpoints = 0; //public so it's accessible for FinchController.
     [SerializeField] private int flightpoints_max = 10;
+    public bool infiniteMode; //infinite flying mode
 
     [Header("Music")]
     [SerializeField] private AudioSource _jukebox; //sources the two main themes in the game.
@@ -28,6 +29,7 @@ public class GameManager : MonoBehaviour
     private string flightpoints_max_string;
 
     private float Timer; //to count one second and remove flight points.
+    
 
     private void Awake()
     {
@@ -69,14 +71,14 @@ public class GameManager : MonoBehaviour
 
     public void RemoveFP(int amount)
     {
-        flightpoints -= amount;
+        if (flightpoints > 0) flightpoints -= amount;
         UpdateFP();
         CheckFP(); //check if the fp count is zero
     }
 
     public void CheckFP() //Checking flightpoints to see if it reached zero.
     {
-        if (flightpoints < 1) //If it reaches zero, we would disable flying, and the user cannot fly until the grab another feather.
+        if (flightpoints < 1 && !infiniteMode) //If it reaches zero, we would disable flying, and the user cannot fly until the grab another feather.
         {
             FinchController.ToggleFlyingMode();
         }

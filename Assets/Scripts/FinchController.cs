@@ -57,6 +57,7 @@ public class FinchController : MonoBehaviour
 
     private void Start()
     {
+
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
@@ -205,7 +206,7 @@ public class FinchController : MonoBehaviour
     //You place your input actions in a new function under InputAction.CallbackContexxt in the new system.
     private void InputToggleFlyingMode(InputAction.CallbackContext context)
     {
-        if (GameManager.Instance.flightpoints > 0 ) //Disable flying mode if there is NO flightpoints.
+        if (GameManager.Instance.flightpoints > 0 || GameManager.Instance.infiniteMode) //Disable flying mode if there is NO flightpoints.
         {
             ToggleFlyingMode();
         }
